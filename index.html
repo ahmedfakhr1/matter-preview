@@ -19,9 +19,8 @@
 <link rel="preload" href="fonts/ibm-plex-mono-d53d00.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-a68a20.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/newsreader-84f4aa.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/logo-3d-map.webp">
-<link rel="preload" as="image" href="img/carve-light.png" fetchpriority="low">
-<link rel="preload" as="image" href="img/carve-dark.png" fetchpriority="low">
 <style>html.fl{background:#c7e02e}html.fl body{opacity:0}body{transition:opacity .25s ease}</style>
 <script>(function(){var d=document.documentElement;d.classList.add('fl');if(/^https?:/.test(location.protocol))d.classList.add('lq-ok');try{if(!localStorage.getItem('matter-seen'))d.classList.add('veil-first');else d.classList.add('veil-hold')}catch(e){d.classList.add('veil-hold')}var f=function(){d.classList.remove('fl')};try{Promise.all([document.fonts.load('italic 400 40px Newsreader'),document.fonts.load('500 14px "IBM Plex Mono"'),document.fonts.load('400 14px "IBM Plex Mono"'),document.fonts.load('400 17px "IBM Plex Sans"')]).then(f,f)}catch(e){f()}setTimeout(f,1200)})();</script>
 <link rel="stylesheet" href="fonts.css?v=3">
@@ -29,19 +28,20 @@
 <script src="site.js?v=3" defer></script>
 <script src="motion.js?v=3" defer></script>
 <script src="liquid.js?v=3" defer></script>
+<script src="poster.js?v=3" defer></script>
 </head>
 <body class="home">
 <div class="veil" id="veil" aria-hidden="true">
   <div class="veil__in">
-    <span class="carve " role="img" aria-label="matter."><img class="c-dark" src="img/carve-dark.png" alt="" width="1400" height="456"><img class="c-light" src="img/carve-light.png" alt="" width="1400" height="456"></span>
+    <span class="carve" role="img" aria-label="matter."><img class="c-light" src="img/carve-light.webp" alt="" width="1400" height="456"></span>
     <div class="badge-fill" style="--bw:min(220px,58vw)"><img class="ghost" src="img/badge-plum.png" alt="" width="480" height="169"><div class="fillw"><img src="img/badge-plum.png" alt="" width="480" height="169"></div></div>
   </div>
 </div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="hdr" id="top" data-solid-at="60">
   <a class="hdr__logo late" href="#top" aria-label="matter., home">
-    <img class="l-white" src="img/logo-white.png" alt="" width="1400" height="456">
-    <img class="l-lime" src="img/logo-lime.png" alt="" width="1400" height="456">
+    <img class="l-white" src="img/logo-white-420.webp" alt="" width="420" height="137">
+    <img class="l-lime" src="img/logo-lime-420.webp" alt="" width="420" height="137">
   </a>
   <nav class="nav" aria-label="Main">
     <a href="menu.html">Menu</a>
@@ -56,7 +56,7 @@
 </header>
 <aside class="drawer" id="drawer" aria-label="Menu" inert>
   <div class="drawer__top">
-    <span class="hdr__logo"><img class="l-white" src="img/logo-white.png" alt="" width="1400" height="456"><img class="l-lime" src="img/logo-lime.png" alt="matter." width="1400" height="456"></span>
+    <span class="hdr__logo"><img class="l-white" src="img/logo-white-420.webp" alt="" width="420" height="137"><img class="l-lime" src="img/logo-lime.webp" alt="matter." width="1400" height="456"></span>
     <button class="drawer__x" type="button" aria-label="Close menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg></button>
   </div>
   <ul>
@@ -88,51 +88,51 @@
   <p class="poster__foot"><span>Waterway 1</span><span>Arkan Plaza</span><span>U Venues</span><span>District 5</span></p>
 </section>
 
-<div class="bleed bleed--ritual">
-  <picture>
-    <source media="(max-width: 760px)" srcset="img/ritual-tall.webp" width="860" height="1075">
-    <img src="img/ritual-wide.webp" width="1200" height="675" alt="Bright matcha in a glass beside a bamboo whisk soaking in water, on a steel tray in hard sun">
-  </picture>
-</div>
-
-<section class="ritual center" aria-labelledby="h-ritual">
-  <div class="wrap">
-    <h2 class="h2 disp" id="h-ritual">It&rsquo;s all in the form.</h2>
-    <p class="body" style="text-align:left">Whisk in a swift &lsquo;W&rsquo; or &lsquo;M&rsquo; motion with our bamboo whisk, for that gorgeous micro-foam layer.</p>
+<section class="pst pst--ritual" aria-labelledby="h-ritual">
+  <p class="pst__type" aria-hidden="true"><span>matcha</span></p>
+  <div class="pst__obj"><img src="img/cut-ritual.webp" width="1161" height="800" loading="lazy" alt="Bright matcha in a short glass beside a bamboo whisk soaking in water"></div>
+  <div class="pst__cap">
+    <h2 class="disp" id="h-ritual">It&rsquo;s all in the form.</h2>
+    <p>Whisk in a swift &lsquo;W&rsquo; or &lsquo;M&rsquo; motion with our bamboo whisk, for that gorgeous micro-foam layer.</p>
   </div>
 </section>
 
-<section class="cups" aria-labelledby="h-cups">
-  <div class="pair">
-    <div class="frame"><img src="img/cup-iced.webp" width="820" height="1093" loading="lazy" alt="Iced matcha in a clear cup printed &lsquo;too hot to care&rsquo;, with a purple straw, held in a hand with styled nails"></div>
-    <div class="frame"><img src="img/cup-sneaker.webp" width="820" height="1093" loading="lazy" alt="Iced matcha in a clear matter. cup resting on a sneaker sole beside a green terrace table"></div>
-  </div>
-  <h2 class="cap disp" id="h-cups">Too hot to care. Too good to miss.</h2>
+<section class="pst pst--cups" aria-labelledby="h-cups">
+  <p class="pst__type pst__type--stack" aria-hidden="true"><span>too hot</span><span>to care.</span></p>
+  <div class="pst__obj"><img src="img/cut-sandwich.webp" width="588" height="1100" loading="lazy" alt="A hand holding an iced matcha in a clear cup printed &lsquo;too hot to care&rsquo;, with four pressed sandwiches stacked on the lid"></div>
+  <div class="pst__cap"><h2 class="disp" id="h-cups">Too good to miss.</h2></div>
 </section>
 
-<div class="bleed bleed--towers">
+<section class="pst pst--towers" aria-label="100% chance of matcha">
   <picture>
     <source media="(max-width: 760px)" srcset="img/towers-tall.webp" width="860" height="717">
     <img src="img/towers-wide.webp" width="1200" height="700" loading="lazy" alt="Towers of lime matter. cups stacked above an espresso machine, seen through the window">
   </picture>
-</div>
+  <p class="pst__over" aria-hidden="false"><span>100%</span><span>chance of</span><span>matcha.</span></p>
+</section>
 
-<section class="bowls on-dark" aria-labelledby="h-bowls">
-  <div class="bowls__in">
-    <div class="frame"><img src="img/bowls.webp" width="960" height="1280" loading="lazy" alt="A stack of four green-to-cream gradient matcha bowls, matter. stamped inside the top one"></div>
-    <div>
-      <h2 class="h2 disp" id="h-bowls">Your favorite matcha gradient just left the cup.</h2>
-      <p>Bowls inspired by the dreamy green-to-milk gradient of your iced matcha.</p>
-    </div>
+<section class="pst pst--bowls" aria-labelledby="h-bowls">
+  <p class="pst__type" aria-hidden="true"><span>gradient</span></p>
+  <div class="pst__obj"><img src="img/cut-bowls.webp" width="683" height="1000" loading="lazy" alt="A stack of four green-to-cream gradient matcha bowls, matter. stamped inside the top one"></div>
+  <div class="pst__cap">
+    <h2 class="disp" id="h-bowls">Your favorite matcha gradient just left the cup.</h2>
+    <p>Bowls inspired by the dreamy green-to-milk gradient of your iced matcha.</p>
   </div>
 </section>
 
 <section class="collab center" aria-labelledby="h-collab">
   <h2 class="h2 disp" id="h-collab">Same Matter energy.</h2>
-  <div class="trio">
-    <figure><div class="frame"><img src="img/collab-cookie.webp" width="720" height="900" loading="lazy" alt="Two plum cups rimmed with cookie dough and chocolate chips, hot chocolate being poured"></div><figcaption>Cookie Dough Hot Chocolate, with Ami&rsquo;s Bakery</figcaption></figure>
-    <figure><div class="frame"><img src="img/collab-soft-serve.webp" width="720" height="900" loading="lazy" alt="A swirl of matcha soft serve in a lime matter. cup, with a hard shadow on a sand wall"></div><figcaption>Matcha Soft Serve</figcaption></figure>
-    <figure><div class="frame"><img src="img/collab-sandwich.webp" width="720" height="900" loading="lazy" alt="Four pressed sandwiches in matter. paper stacked on a layered iced matcha"></div><figcaption>The sandwich lineup</figcaption></figure>
+  <div class="duo">
+    <figure class="pst pst--tile pst--cookie">
+      <p class="pst__type pst__type--stack" aria-hidden="true"><span>cookie</span><span>dough</span></p>
+      <div class="pst__obj"><img src="img/cut-cookie.webp" width="850" height="1100" loading="lazy" alt="Two plum matter. cups rimmed with cookie dough and chocolate chips"></div>
+      <figcaption>Cookie Dough Hot Chocolate, with Ami&rsquo;s Bakery</figcaption>
+    </figure>
+    <figure class="pst pst--tile pst--soft">
+      <p class="pst__type pst__type--stack" aria-hidden="true"><span>soft</span><span>serve</span></p>
+      <div class="pst__obj"><img src="img/cut-softserve.webp" width="360" height="1000" loading="lazy" alt="A swirl of matcha soft serve in a yellow matter. cup"></div>
+      <figcaption>Matcha Soft Serve</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -145,7 +145,7 @@
 
 <section class="visit" id="visit" aria-labelledby="h-visit">
   <div class="slab">
-    <span class="carve " role="img" aria-label="matter."><img class="c-dark" src="img/carve-dark.png" alt="" width="1400" height="456" loading="lazy"><img class="c-light" src="img/carve-light.png" alt="" width="1400" height="456" loading="lazy"></span>
+    <span class="carve" role="img" aria-label="matter."><img class="c-light" src="img/carve-light.webp" alt="" width="1400" height="456" loading="lazy"></span>
     <h2 class="h2 disp" id="h-visit">Pick your spot.</h2>
     <ul class="rows">
       <li class="row">
@@ -200,7 +200,7 @@
 </main>
 <footer class="foot" id="foot">
   <div class="foot__in">
-    <img class="foot__logo" src="img/logo-white.png" alt="matter." width="1400" height="456" loading="lazy">
+    <img class="foot__logo" src="img/logo-white.webp" alt="matter." width="1400" height="456" loading="lazy">
     <img class="foot__badge" src="img/badge-white.png" alt="post-modern matcha &amp; brew house" width="480" height="169" loading="lazy">
     <div class="foot__cols">
       <div>
@@ -229,6 +229,6 @@
   <a href="#visit"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0z"/></svg><span>Visit</span></a>
 </nav>
 
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "Matter", "description": "Post-modern matcha & brew house. Matcha, coffee, and everything that matters.", "servesCuisine": ["Matcha", "Coffee"], "url": "https://ahmedfakhr1.github.io/matter-preview/", "image": "https://ahmedfakhr1.github.io/matter-preview/img/og.jpg", "logo": "https://ahmedfakhr1.github.io/matter-preview/img/logo-plum.png", "hasMenu": "https://ahmedfakhr1.github.io/matter-preview/menu.html", "telephone": "+201050073926", "sameAs": ["https://www.instagram.com/matterbrews/", "https://www.tiktok.com/@matterbrews", "https://www.talabat.com/egypt/matter"], "department": [{"@type": "Restaurant", "name": "Matter Waterway 1", "telephone": "+201205333359", "address": {"@type": "PostalAddress", "streetAddress": "Waterway 1", "addressLocality": "New Cairo", "addressCountry": "EG"}}, {"@type": "Restaurant", "name": "Matter Arkan Plaza", "telephone": "+201050073926", "address": {"@type": "PostalAddress", "streetAddress": "Arkan Plaza", "addressLocality": "Sheikh Zayed", "addressCountry": "EG"}}, {"@type": "Restaurant", "name": "Matter U Venues", "telephone": "+201050073926", "address": {"@type": "PostalAddress", "streetAddress": "U Venues", "addressLocality": "New Cairo", "addressCountry": "EG"}}, {"@type": "Restaurant", "name": "Matter District 5", "telephone": "+201050073926", "address": {"@type": "PostalAddress", "streetAddress": "District 5, Gate B", "addressLocality": "New Cairo", "addressCountry": "EG"}}], "address": {"@type": "PostalAddress", "addressLocality": "New Cairo", "addressCountry": "EG"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "Matter", "description": "Post-modern matcha & brew house. Matcha, coffee, and everything that matters.", "servesCuisine": ["Matcha", "Coffee"], "url": "https://ahmedfakhr1.github.io/matter-preview/", "image": "https://ahmedfakhr1.github.io/matter-preview/img/og.jpg", "logo": "https://ahmedfakhr1.github.io/matter-preview/img/logo-plum.webp", "hasMenu": "https://ahmedfakhr1.github.io/matter-preview/menu.html", "telephone": "+201050073926", "sameAs": ["https://www.instagram.com/matterbrews/", "https://www.tiktok.com/@matterbrews", "https://www.talabat.com/egypt/matter"], "department": [{"@type": "Restaurant", "name": "Matter Waterway 1", "telephone": "+201205333359", "address": {"@type": "PostalAddress", "streetAddress": "Waterway 1", "addressLocality": "New Cairo", "addressCountry": "EG"}}, {"@type": "Restaurant", "name": "Matter Arkan Plaza", "telephone": "+201050073926", "address": {"@type": "PostalAddress", "streetAddress": "Arkan Plaza", "addressLocality": "Sheikh Zayed", "addressCountry": "EG"}}, {"@type": "Restaurant", "name": "Matter U Venues", "telephone": "+201050073926", "address": {"@type": "PostalAddress", "streetAddress": "U Venues", "addressLocality": "New Cairo", "addressCountry": "EG"}}, {"@type": "Restaurant", "name": "Matter District 5", "telephone": "+201050073926", "address": {"@type": "PostalAddress", "streetAddress": "District 5, Gate B", "addressLocality": "New Cairo", "addressCountry": "EG"}}], "address": {"@type": "PostalAddress", "addressLocality": "New Cairo", "addressCountry": "EG"}}</script>
 </body>
 </html>

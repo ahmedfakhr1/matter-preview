@@ -123,7 +123,7 @@ html.veil-hold .veil__in{visibility:hidden}
 
 /* matcha liquid inside the wordmark (intro veil and visit slab): the logo PNG is the mask, every moving layer is transform only */
 .carve .lq{display:none}
-html.lq-ok .carve .lq{display:block;position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;transform:translate(calc(var(--l) * -1),calc(var(--l) * -1));-webkit-mask:url(img/carve-light.png) 0 0/100% 100% no-repeat;mask:url(img/carve-light.png) 0 0/100% 100% no-repeat}
+html.lq-ok .carve .lq{display:block;position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;transform:translate(calc(var(--l) * -1),calc(var(--l) * -1));-webkit-mask:url(img/carve-light.webp) 0 0/100% 100% no-repeat;mask:url(img/carve-light.webp) 0 0/100% 100% no-repeat}
 .lq-rise,.lq-tilt{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 .lq-tilt{transform-origin:50% 62%;animation:lq-tilt 3.1s ease-in-out -.5s infinite alternate;will-change:transform}
 .lq-w{position:absolute;left:-70%;top:calc(var(--lv,58%) - 6.6%);width:240%;height:300%;max-width:none;will-change:transform}
@@ -317,3 +317,59 @@ html.menu-html.fl{background:var(--mag)}
 .mfoot a.lnk{display:inline-flex;align-items:center;min-height:44px;font-family:var(--mono);font-size:.9375rem;color:var(--cream);text-underline-offset:4px;text-decoration-color:rgba(243,239,214,.5)}
 
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.btn,.bar,.drawer,.hdr,.chips a::after{transition:none}}
+
+/* ---------- poster sections: flat brand ground, giant type behind, the product cut out in front ---------- */
+.pst{--p:0;position:relative;overflow:hidden;display:grid;grid-template-rows:1fr auto;justify-items:center;min-height:min(100svh,980px);padding:clamp(28px,5svh,64px) var(--gut) clamp(40px,7svh,84px);isolation:isolate}
+.pst__type{position:absolute;z-index:0;left:0;right:0;top:calc(var(--hh) + clamp(10px,3svh,40px));margin:0;display:flex;flex-direction:column;align-items:center;font:400 var(--fs,min(30vw,40svh))/.84 'Anton',Impact,sans-serif;text-transform:uppercase;letter-spacing:-.005em;white-space:nowrap;pointer-events:none;user-select:none;transform:translate3d(0,calc(var(--p) * -7%),0)}
+.pst__obj{position:relative;z-index:1;align-self:end;width:var(--ow,min(78vw,560px));transform:translate3d(0,calc(var(--p) * 6%),0)}
+.pst__obj img{display:block;width:100%;height:auto;filter:drop-shadow(0 34px 34px rgba(20,8,14,.32)) drop-shadow(0 6px 8px rgba(20,8,14,.2));animation:pst-float 7s ease-in-out infinite alternate}
+@keyframes pst-float{from{translate:0 -1.2%;rotate:-1deg}to{translate:0 1.2%;rotate:1deg}}
+.pst__cap{position:relative;z-index:2;max-width:34rem;text-align:center;margin-top:clamp(18px,3svh,34px)}
+.pst__cap h2{font-size:clamp(1.9rem,1.2rem + 2.6vw,3.4rem);line-height:1.08;font-weight:400}
+.pst__cap p{margin:14px auto 0;max-width:27rem;font-size:clamp(1.0625rem,1.3vw,1.25rem);line-height:1.55}
+
+.pst--ritual{background:var(--cream);color:var(--plum)}
+.pst--ritual .pst__type{--fs:min(31vw,44svh);color:var(--plum)}
+.pst--ritual .pst__obj{--ow:min(94vw,820px)}
+.pst--cups{background:var(--lime);color:var(--plum)}
+.pst--cups .pst__type{--fs:min(25vw,26svh);color:var(--plum)}
+.pst--cups .pst__obj{--ow:min(50vw,330px)}
+.pst--bowls{background:var(--green);color:var(--cream)}
+.pst--bowls .pst__type{--fs:min(23vw,40svh);color:var(--lime)}
+.pst--bowls .pst__obj{--ow:min(60vw,400px)}
+.pst--bowls .pst__cap p{color:#dfe3cc}
+
+.pst--towers{display:block;min-height:0;padding:0;aspect-ratio:12/7;background:#3a3d1c}
+.pst--towers picture,.pst--towers img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pst__over{position:absolute;z-index:1;left:var(--gut);bottom:clamp(18px,4vw,56px);margin:0;display:flex;flex-direction:column;font:400 clamp(3.2rem,11vw,10rem)/.86 'Anton',Impact,sans-serif;text-transform:uppercase;color:var(--plum)}
+.pst__over span:nth-child(2){font:italic 400 .42em/1.3 var(--serif,'Newsreader',serif);text-transform:none;color:var(--plum);padding-left:.08em}
+
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,28px);width:min(100% - 2 * var(--gut),1120px);margin-inline:auto}
+.pst--tile{margin:0;min-height:0;aspect-ratio:4/5;padding:0 0 clamp(16px,2.4vw,28px);grid-template-rows:1fr auto;border-radius:clamp(22px,3vw,40px)}
+.pst--tile .pst__type{top:clamp(18px,3vw,40px);--fs:min(10vw,8.4rem)}
+.pst--tile figcaption{position:relative;z-index:2;font-family:var(--mono);font-weight:500;font-size:clamp(.875rem,1.1vw,1rem);line-height:1.4;padding:0 18px}
+.pst--cookie{background:var(--lime);color:var(--plum)}
+.pst--cookie .pst__type{color:var(--plum)}
+.pst--cookie .pst__obj{--ow:62%}
+.pst--soft{background:var(--plum);color:var(--cream)}
+.pst--soft .pst__type{color:var(--lime)}
+.pst--soft .pst__obj{--ow:34%}
+
+@media (max-width:760px){
+  .pst{min-height:calc(100svh - var(--bar))}
+  .pst--towers{min-height:0;aspect-ratio:860/717}
+  .duo{grid-template-columns:minmax(0,1fr);width:min(100% - 2 * var(--gut),460px);gap:18px}
+  .pst--tile .pst__type{--fs:min(21vw,8rem)}
+  .pst:not(.pst--tile):not(.pst--towers) .pst__obj{align-self:center;margin-top:clamp(40px,12svh,120px)}
+  .pst--ritual .pst__type{--fs:31vw}
+  .pst.pst--tile{min-height:0}
+  .pst--ritual .pst__obj,.pst--bowls .pst__obj{align-self:start;margin-top:calc(var(--hh) + 31vw - 12px)}
+  .pst--ritual .pst__obj{--ow:min(90vw,520px)}
+  .pst--bowls .pst__type{--fs:24vw}
+  .pst--cups .pst__obj{--ow:min(62vw,330px)}
+}
+@media (prefers-reduced-motion:reduce){.pst__obj img{animation:none}.pst__type,.pst__obj{transform:none}}
+
+/* the wordmark is a glossy 3D render everywhere now: one image, no tone-on-tone layers */
+.carve .c-dark{display:none}
+.carve .c-light{transform:none}
