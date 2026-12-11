@@ -66,7 +66,6 @@ p{text-wrap:pretty}
 .hdr.is-solid .hdr__logo .l-lime,.menu-page .hdr .hdr__logo .l-lime{opacity:1}
 .hdr.is-solid .hdr__logo .l-white,.menu-page .hdr .hdr__logo .l-white{opacity:0}
 .home .hdr:not(.is-solid) .hdr__logo.late{opacity:0;pointer-events:none}
-@media (min-width:761px){.home .hdr:not(.is-solid) .hdr__logo.late{opacity:1;pointer-events:auto}}
 .nav{display:none;align-items:center;gap:clamp(18px,2.6vw,40px);margin-left:auto;margin-right:clamp(16px,2.4vw,32px)}
 .nav a{display:inline-flex;align-items:center;min-height:44px;font-family:var(--mono);font-weight:500;font-size:.875rem;letter-spacing:.02em;text-decoration:none;color:var(--cream)}
 .nav a.cta{padding:0 18px;border-radius:999px;background:var(--lime);color:var(--plum)}
@@ -137,27 +136,26 @@ html.veil-first .veil .lq-rise{animation:lq-rise 1.35s cubic-bezier(.3,.55,.25,1
 @keyframes lq-rise{from{transform:translate3d(0,66%,0)}to{transform:translate3d(0,0,0)}}
 @media (prefers-reduced-motion:reduce){.lq-rise,.lq-tilt,.lq-w{animation:none!important}}
 
-/* hero */
-.hero{position:relative;height:100svh;min-height:480px;background:var(--green);overflow:hidden}
-.hero__ph{position:absolute;inset:0;overflow:hidden}
-.hero__ph picture{position:absolute;inset:0;display:block}
-.hero__ph img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
-.hero__cap{position:absolute;left:50%;bottom:clamp(36px,8svh,96px);transform:translateX(-50%);width:min(92vw,720px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:clamp(16px,2.6svh,26px)}
-.hero__line{font-size:clamp(1.9rem,3.5vw,3.5rem);color:var(--plum);font-weight:400;max-width:15em}
-/* stacked hero: phones, tablets, and any window too square for the wall to hold the line */
-@media (max-width:760px),(max-aspect-ratio:3/2){
-  .hero{height:100svh;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;background:var(--cream)}
-  .hero__ph{position:relative;inset:auto;min-height:0}
-  .hero__ph img{object-position:50% 22%}
-  .hero__cap{position:relative;left:auto;bottom:auto;transform:none;width:100%;padding:clamp(18px,3svh,32px) 24px clamp(20px,3.4svh,36px);gap:clamp(12px,2svh,20px);background:var(--cream)}
-  .hero__line{font-size:clamp(1.75rem,4.2vw,2.5rem);max-width:14em;line-height:1.12}
-  .btn.hero__btn{background:var(--plum);color:var(--lime)}
-}
-@media (min-width:761px) and (min-aspect-ratio:1/1) and (max-aspect-ratio:3/2){.hero__ph img{object-position:50% 0}}
+/* hero: a poster. plum ground, the wordmark as a glass shell of matcha (liquid.js), one line, one button */
+.hero.poster{position:relative;height:100svh;min-height:520px;overflow:hidden;color:var(--cream);
+  background:radial-gradient(ellipse 70% 55% at 50% 44%,#8c2361 0,#6e1448 46%,#3e0a29 100%)}
+.poster__in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(var(--hh,64px) + 8px) 20px clamp(64px,10svh,110px);gap:clamp(14px,2.4svh,26px)}
+.poster__badge{width:clamp(150px,30vw,230px);height:auto;opacity:.92}
+.poster__logo{position:relative;width:min(96vw,1180px,calc((100svh - 330px) * 2.29));aspect-ratio:1600/700;margin:0}
+.poster__logo canvas,.poster__logo .mx-fb{position:absolute;inset:0;width:100%;height:100%}
+.poster__logo .mx-fb{left:6.25%;top:10%;width:87.5%;height:65.14%;transition:opacity .4s ease}
+.poster__logo.gl-on .mx-fb{display:none}
+.poster .hero__line{font-size:clamp(1.45rem,1rem + 1.8vw,2.6rem);line-height:1.12;color:var(--cream);font-weight:400;max-width:17em;margin-top:clamp(-30px,-2.4svh,-10px)}
+.poster .btn.hero__btn{background:var(--lime);color:var(--plum)}
+.poster__foot{position:absolute;left:0;right:0;bottom:clamp(14px,2.6svh,28px);display:flex;justify-content:center;flex-wrap:wrap;gap:6px 26px;margin:0;font:500 .75rem/1 var(--mono,"IBM Plex Mono",monospace);letter-spacing:.14em;text-transform:uppercase;color:rgba(243,239,214,.62)}
+.bleed--kiosk{aspect-ratio:12/8.4;background:var(--cream-2)}
 @media (max-width:760px){
-  .hero{height:calc(100svh - var(--bar))}
-  .hero__cap{padding:clamp(14px,2.4svh,22px) 20px clamp(14px,2.4svh,22px);gap:clamp(10px,1.8svh,16px)}
-  .hero__line{font-size:clamp(1.3rem,6.4vw,1.75rem);max-width:13em}
+  .hero.poster{height:calc(100svh - var(--bar))}
+  .poster__in{padding-bottom:clamp(54px,9svh,80px)}
+  .poster__logo{width:min(110vw,calc((100svh - 300px) * 2.29));margin-block:clamp(6px,3svh,36px)}
+  .poster .hero__line{font-size:clamp(1.5rem,7vw,2rem)}
+  .poster__foot{gap:6px 16px;font-size:.6875rem;letter-spacing:.1em}
+  .bleed--kiosk{aspect-ratio:901/1100}
 }
 
 /* sections */
