@@ -360,10 +360,8 @@ html.menu-html.fl{background:var(--mag)}
   .pst--towers{min-height:0;aspect-ratio:860/717}
   .duo{grid-template-columns:minmax(0,1fr);width:min(100% - 2 * var(--gut),460px);gap:18px}
   .pst--tile .pst__type{--fs:min(21vw,8rem)}
-  .pst:not(.pst--tile):not(.pst--towers) .pst__obj{align-self:center;margin-top:clamp(40px,12svh,120px)}
   .pst--ritual .pst__type{--fs:31vw}
   .pst.pst--tile{min-height:0}
-  .pst--ritual .pst__obj,.pst--bowls .pst__obj{align-self:start;margin-top:calc(var(--hh) + 31vw - 12px)}
   .pst--ritual .pst__obj{--ow:min(90vw,520px)}
   .pst--bowls .pst__type{--fs:24vw}
   .pst--cups .pst__obj{--ow:min(62vw,330px)}
@@ -373,3 +371,32 @@ html.menu-html.fl{background:var(--mag)}
 /* the wordmark is a glossy 3D render everywhere now: one image, no tone-on-tone layers */
 .carve .c-dark{display:none}
 .carve .c-light{transform:none}
+
+/* poster layout v2: the type reads in full; the product overlaps only its bottom edge */
+.pst:not(.pst--towers){grid-template-rows:auto auto auto;align-content:center;padding-top:calc(var(--hh) + clamp(14px,3svh,40px))}
+.pst.pst--tile{padding-top:clamp(18px,3vw,36px);align-content:start;grid-template-rows:auto 1fr auto}
+.pst:not(.pst--towers) .pst__type{position:relative;top:auto;left:auto;right:auto;width:100%}
+.pst:not(.pst--towers) .pst__obj{align-self:start;display:flex;justify-content:center;margin-top:calc(var(--fs) * -.26)}
+.pst:not(.pst--towers) .pst__obj img{width:auto;max-width:100%;max-height:var(--oh,54svh)}
+.pst--cups .pst__obj{--oh:56svh}
+.pst--ritual .pst__obj{--oh:44svh}
+.pst--bowls .pst__obj{--oh:50svh}
+.pst--tile .pst__obj{--oh:none;align-self:end}
+.pst--tile .pst__obj img{max-height:100%}
+@media (max-width:760px){.pst--cups .pst__obj{--oh:52svh}.pst--ritual .pst__obj{--oh:34svh}.pst--bowls .pst__obj{--oh:44svh}}
+@media (min-width:761px){
+  .pst--ritual .pst__type{--fs:min(20vw,25svh)}
+  .pst--cups .pst__type{--fs:min(15vw,16svh)}
+  .pst--cups .pst__obj{--oh:48svh}
+  .pst--bowls .pst__obj{--oh:44svh}
+  .pst--bowls .pst__type{--fs:min(17vw,24svh)}
+}
+@media (max-width:760px){.pst--ritual .pst__obj{--ow:84vw}}
+.pst:not(.pst--towers){display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pst.pst--tile{justify-content:flex-start}
+.pst:not(.pst--towers) .pst__obj{align-self:center}
+.pst--tile .pst__obj{flex:1 1 auto;min-height:0;align-items:flex-end;align-self:center}
+.pst--tile .pst__obj{flex:0 0 auto;margin-top:auto}
+.pst--tile .pst__obj img{max-height:none;width:100%}
+.pst--cookie .pst__obj{--ow:52%}
+.pst--soft .pst__obj{--ow:22%}
