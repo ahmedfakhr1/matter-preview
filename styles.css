@@ -122,6 +122,21 @@ html.veil-hold .veil__in{visibility:hidden}
 .carve .c-dark{transform:translate(var(--d),var(--d))}
 .carve .c-light{transform:translate(calc(var(--l) * -1),calc(var(--l) * -1))}
 
+/* matcha liquid inside the wordmark (intro veil and visit slab): the logo PNG is the mask, every moving layer is transform only */
+.carve .lq{display:none}
+html.lq-ok .carve .lq{display:block;position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;transform:translate(calc(var(--l) * -1),calc(var(--l) * -1));-webkit-mask:url(img/carve-light.png) 0 0/100% 100% no-repeat;mask:url(img/carve-light.png) 0 0/100% 100% no-repeat}
+.lq-rise,.lq-tilt{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.lq-tilt{transform-origin:50% 62%;animation:lq-tilt 3.1s ease-in-out -.5s infinite alternate;will-change:transform}
+.lq-w{position:absolute;left:-70%;top:calc(var(--lv,58%) - 6.6%);width:240%;height:300%;max-width:none;will-change:transform}
+.lq-front{animation:lq-sway 3s ease-in-out infinite alternate}
+.lq-back{animation:lq-sway 3.4s ease-in-out -1s infinite alternate-reverse}
+.carve:not(.is-live) .lq-tilt,.carve:not(.is-live) .lq-w{animation-play-state:paused}
+html.veil-first .veil .lq-rise{animation:lq-rise 1.35s cubic-bezier(.3,.55,.25,1) both}
+@keyframes lq-sway{from{transform:translate3d(-5%,0,0)}to{transform:translate3d(5%,0,0)}}
+@keyframes lq-tilt{from{transform:rotate(-3.2deg)}to{transform:rotate(3.2deg)}}
+@keyframes lq-rise{from{transform:translate3d(0,66%,0)}to{transform:translate3d(0,0,0)}}
+@media (prefers-reduced-motion:reduce){.lq-rise,.lq-tilt,.lq-w{animation:none!important}}
+
 /* hero */
 .hero{position:relative;height:100svh;min-height:480px;background:var(--green);overflow:hidden}
 .hero__ph{position:absolute;inset:0;overflow:hidden}

@@ -37,6 +37,16 @@
     setTimeout(lift, cap);
   })();
 
+  /* ---------- matcha liquid in the visit slab: runs only while on screen ---------- */
+  (function () {
+    var hosts = $$('.carve.has-lq:not(.is-live)');
+    if (!hosts.length || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target.classList.toggle('is-live', e.isIntersecting); });
+    }, { rootMargin: '60px 0px' });
+    hosts.forEach(function (h) { io.observe(h); });
+  })();
+
   /* ---------- warm every lazy image shortly after load ---------- */
   addEventListener('load', function () {
     setTimeout(function () { $$('img[loading="lazy"]').forEach(function (i) { i.loading = 'eager'; }); }, 1000);
